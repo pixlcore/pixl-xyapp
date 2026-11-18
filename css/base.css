@@ -711,9 +711,48 @@ div.header_search_widget > input[type="text"]:focus {
 	position: fixed;
 	box-sizing: border-box;
 	z-index: 999;
-	left: 20px;
 	width: 350px;
+}
+
+body.toast_top_left #toaster {
+	left: 20px;
+	top: calc( var(--header-height) + 0px );
+}
+body.toast_top_inset #toaster {
+	left: 20px;
+	top: calc( var(--header-height) + 0px );
+}
+body.toast_top_right #toaster {
+	right: 20px;
+	top: calc( var(--header-height) + 0px );
+}
+body.toast_bottom_left #toaster {
+	left: 20px;
 	bottom: 20px;
+}
+body.toast_bottom_inset #toaster {
+	left: 20px;
+	bottom: 20px;
+}
+body.toast_bottom_right #toaster {
+	right: 20px;
+	bottom: 20px;
+}
+
+body.sidebar.toast_top_inset #toaster {
+	left: calc( var(--sidebar-width) + 20px );
+}
+body.sidebar.toast_bottom_inset #toaster {
+	left: calc( var(--sidebar-width) + 20px );
+}
+
+@media only screen and (min-width: 240px) and (max-width: 767px) {
+	body.toast_top_inset #toaster {
+		left: 20px !important;
+	}
+	body.toast_bottom_inset #toaster {
+		left: 20px !important;
+	}
 }
 
 div.toast {
@@ -729,9 +768,13 @@ div.toast {
 	
 	font-size: 13px;
 	font-weight: bold;
+	line-height: 15px;
 	
 	color: #fff;
 	text-shadow: 0px 1px 0px rgba(0, 0, 0, 0.5);
+	
+	transition: 0.5s ease transform, 0.5s ease margin-top;
+	transform-origin: center top;
 }
 
 div.toast > i {
@@ -775,6 +818,43 @@ body.dark div.toast.channel {
 
 div.toast.channel i.mdi {
 	color: var(--theme-color); 
+}
+
+.toaster_slot.stacked {
+	--toast-under-height: 45px;
+	margin-top: var(--toast-stack-margin);
+}
+
+.toaster_slot.stacked .toast {
+	margin-top: var(--toast-overlap);
+	transform: scale(var(--toast-scale));
+	box-shadow: 0px -2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.toaster_slot.stacked .toast.under {
+	max-height: var(--toast-under-height);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* Top stacks grow down from the newest card, even when its message wraps. */
+#toaster.top .toaster_slot.stacked {
+	margin-top: 0;
+	isolation: isolate;
+}
+
+#toaster.top .toaster_slot.stacked .toast {
+	margin-top: 20px;
+	transform-origin: center bottom;
+	z-index: var(--toast-layer);
+	box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+#toaster.top .toaster_slot.stacked .toast.under {
+	/* Overlap the full card height, leaving a smaller sliver at each depth. */
+	height: var(--toast-under-height);
+	margin-top: calc(11px * var(--toast-scale) - var(--toast-under-height));
 }
 
 /* div.toast.channel span > b {

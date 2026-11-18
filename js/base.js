@@ -247,43 +247,11 @@ var app = {
 		msg = strip_html(msg);
 		Debug.trace('notification', `${type}: ${msg}`);
 		
-		this.toast({ type, icon, msg, lifetime, loc });
+		Toaster.toast({ type, icon, msg, lifetime, loc });
 	},
 	
 	toast: function(args) {
-		// show toast notification given raw html
-		var { type, icon, msg, lifetime, loc } = args;
-		
-		var role = 'alert';
-		if ((type == 'success') || (type == 'info')) role = 'status';
-		
-		var html = '';
-		html += '<div class="toast ' + type + '" style="display:none" role="' + role + '" aria-atomic="true">';
-			html += '<i class="mdi mdi-' + icon + '"></i>';
-			html += '<span>' + msg + '</span>';
-		html += '</div>';
-		
-		var $toast = $(html);
-		var timer = null;
-		$('#toaster').append( $toast );
-		
-		$toast.fadeIn(250);
-		$toast.on('click', function() {
-			if (timer) clearTimeout(timer);
-			$toast.fadeOut( 250, function() { $(this).remove(); } );
-			if (loc) {
-				$toast.addClass('clicky');
-				if (typeof(loc) == 'function') loc();
-				else if (typeof(loc) == 'string') Nav.go(loc);
-			}
-		} );
-		
-		if ((type == 'success') || (type == 'info') || lifetime) {
-			if (!lifetime) lifetime = 8;
-			timer = setTimeout( function() {
-				$toast.fadeOut( 500, function() { $(this).remove(); } );
-			}, lifetime * 1000 );
-		}
+		Toaster.toast(args);
 	},
 	
 	hideMessage: function(animate) {
