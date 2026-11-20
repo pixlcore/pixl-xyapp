@@ -1916,6 +1916,15 @@ body.dark #dialog, body.dark .dialog {
 	transform: scale(1.20);
 }
 
+.dialog_title_widget.icon {
+	margin-left: 10px;
+	font-size: 17px;
+}
+.dialog_title_widget.icon > button.popped {
+	color: var(--theme-color-highlight);
+	cursor: default;
+}
+
 .dialog_title span.danger {
 	color: var(--red);
 }
@@ -2351,7 +2360,8 @@ div.sel_dialog_scrollarea.nudgeheight {
 
 .sel_dialog_caption {
 	font-size: 11px;
-	margin-top: 4px;
+	margin-top: 6px;
+	margin-bottom: -6px;
 	color: var(--label-color);
 }
 

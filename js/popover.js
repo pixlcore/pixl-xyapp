@@ -64,11 +64,10 @@ var Popover = {
 				$('#popoverlay').stop().remove();
 			}
 			
-			var $overlay = $('<div id="popoverlay"></div>').css('opacity', 0);
-			$('body').append($overlay);
-			$overlay.click( function() { Popover.detach(); } );
-			
-			if (!$elem.data('popover-hide-overlay')) {
+			if ($elem.data('popoverlay') !== 'hide') {
+				var $overlay = $('<div id="popoverlay"></div>').css('opacity', 0);
+				$('body').append($overlay);
+				$overlay.click( function() { Popover.detach(); } );
 				$overlay.fadeTo( 500, 0.5 );
 			}
 			
