@@ -15,6 +15,7 @@ function parse_query_string(url) {
 	// parse query string into key/value pairs and return as object
 	var query = {}; 
 	url.replace(/^.*\?/, '').replace(/([^\=]+)\=([^\&]*)\&?/g, function(match, key, value) {
+		key = decodeURIComponent(key);
 		query[key] = decodeURIComponent(value);
 		if (query[key].match(/^\-?\d+$/)) {
 			// Only coerce integers that JavaScript can represent without losing precision.
